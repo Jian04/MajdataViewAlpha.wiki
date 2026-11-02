@@ -9,7 +9,7 @@
 - [三、扩展音符与轨迹](#extensions)
 - [四、音符控制命令](#notes)
 - [五、显示控制命令](#display)
-- [六、画面滤镜](#filters)
+- [六、画面滤镜命令](#filters)
 - [七、媒体控制命令](#media)
 - [八、组合示例](#combined)
 - [九、语法边界与参考资料](#reference)
