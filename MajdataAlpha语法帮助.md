@@ -52,6 +52,8 @@
 
 块注释不可嵌套，缺少 `*|` 会一直注释到正文结尾；独立音符流内也可使用。单行注释仍沿用 Simai 的 `||`，此处不另展开。
 
+![块注释：|* … *| 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/comments.gif)
+
 ### 拍号：@分子/分母
 
 **举例**
@@ -72,6 +74,8 @@
 
 拍号标记独占一行，读取整行（一般来说带@的语法都会读取整行）；后面的音符或 `<命令>` 写到下一行。它不改变当前 BPM、分音、音符绝对时间或歌曲播放速度。`@3/4` 不能按 `3/4` 双压解释。
 
+![拍号：@分子/分母 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/meter.gif)
+
 ### 独立音符流：@{分音}
 
 **举例**
@@ -89,6 +93,8 @@
 **补充**
 
 放在要叠加的主谱行之前。同时间的音符会合并显示；各流可有自己的 Alpha 状态。末尾逗号同样不可省略。光标位于流内时可使用编辑器“合并音符流”。
+
+![独立音符流：@{分音} 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/streams.gif)
 
 ### 多行独立音符流：@* … *@
 
@@ -110,6 +116,8 @@
 
 结束标记是 `*@`。换行不会结束这条流。它从主谱当前时间开始，完成后主谱仍从原来的时间继续。
 
+![多行独立音符流：@* … *@ 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/streams.gif)
+
 ### 编辑区分段背景色：@RRGGBB / @NULL
 
 **举例**
@@ -128,6 +136,8 @@
 **补充**
 
 只改变编辑器底色，不是音符染色、PV 调色或画面滤镜。独占一行。
+
+![编辑区分段背景色：@RRGGBB / @NULL 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/editor-color.gif)
 
 ### 录制范围：@start / @end
 
@@ -149,6 +159,8 @@
 
 两个标记独占一行，名字不区分大小写；它们本身不占槽位。标记用于编辑器的录制 / 导出范围，不替代音符时间和正文结束符 `E`。
 
+![录制范围：@start / @end 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/record-range.gif)
+
 <a id="extensions"></a>
 
 ## 三、扩展音符与轨迹
@@ -169,6 +181,8 @@
 
 转速为400°每秒。可与 Break、图片继承或轨迹继承组合。轨迹继承中的 `1$$~[...]` 保留星形 Tap 的自转。`$$` 在原版 Majdata 中也有支持，这里保留为与 Alpha 继承及外观控制配合的补充用法。
 
+![自转星形 Tap：$$ 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/star-tap.gif)
+
 ### 外键烟花扩展：f
 
 **举例**
@@ -184,6 +198,8 @@ Alpha 将烟花效果扩展到 Tap、Hold 和 Slide 头，成功击打时播放�
 **补充**
 
 不改变时长、速度或物量。Touch / TouchHold 的 `f` 沿用基础写法，不单独展开；Mine 被打成 Miss 时不额外触发烟花。
+
+![外键烟花扩展：f 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/firework.gif)
 
 ### 非 C 区 TouchHold
 
@@ -201,6 +217,8 @@ A1h[4:1],B1h[8:1],D2h[8:1],E3hf[8:1],
 
 区域字母后必须有 1–8 编号。它仍使用该 Touch 区判定；`D1h` 是 TouchHold，`1dh` 是 D 区键位 Hold，两者不是同一种音符。
 
+![非 C 区 TouchHold 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/touchhold.gif)
+
 ### Break / EX Touch 与 TouchHold
 
 **举例**
@@ -217,6 +235,8 @@ B1b,E3b,Chb[4:1],B1hb[8:1],
 
 保护套 Touch 可以读取但是没有任何作用。
 
+![Break / EX Touch 与 TouchHold 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/touch-break.gif)
+
 ### d：D 区键位
 
 **举例**
@@ -232,6 +252,8 @@ B1b,E3b,Chb[4:1],B1hb[8:1],
 **补充**
 
 `d` 必须跟在相应数字位置之后；起点和终点分别指定。1d 的设定为，击打内屏 D1 区或击打外键的 1 或 8 号键均可触发。D 区 Slide 使用对应几何轨迹与判定区。注意 `1d` 与 Touch `D1` 的显示 / 音符类型不同。
+
+![d：D 区键位 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/d-zone.gif)
 
 ### m：Mine地雷
 
@@ -251,6 +273,8 @@ B1b,E3b,Chb[4:1],B1hb[8:1],
 
 `1m-5` 只地雷头，`1-5m` 只地雷轨迹与运动星，`1m-5m` 两者都地雷。在 Play 中，Mine Slide 判定只与最后一个区是否由玩家触发有关。Mine 不与其他音符组成 EACH：`1m/1` 中普通 1 仍为粉色。
 
+![m：Mine地雷 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/mine-d.gif)
+
 ### rp / rq：反向侧绕圆弧
 
 **举例**
@@ -266,6 +290,8 @@ B1b,E3b,Chb[4:1],B1hb[8:1],
 **补充**
 
 暂无。
+
+![rp / rq：反向侧绕圆弧 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/rprq.gif)
 
 ### TouchSlide：Touch星星
 
@@ -285,6 +311,8 @@ A1b-A2b[8:1],A1?-A2[8:1],A1!-A2[8:1],
 
 TouchSlide 沿用无头修饰，星星的绕行沿用对应的键位。连接 TouchSlide 目前只写整条总时长，不支持每段独立时长。判定分区由路径与触控区的经过关系决定。
 
+![TouchSlide：Touch星星 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/touch-slide.gif)
+
 ### TouchSlide 多圈螺旋
 
 **举例**
@@ -300,6 +328,8 @@ A1<<E5[8:1],A1<<<E5[8:1],A1>>>E5[8:1],E5>E5[8:1],
 **补充**
 
 多圈是 Alpha 扩展，只用于 TouchSlide；不可用混合的 `<>` 代替同向多圈。起终点同方向的单个圆弧也可绕一整圈。
+
+![TouchSlide 多圈螺旋 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/touch-slide-multi.gif)
 
 ### 大 P / Q：自定义绕行圆
 
@@ -317,6 +347,8 @@ A1P9A5[8:1],1P5A8-B4[8:1],1dQ05d[8:1],
 **补充**
 
 圆编号 0 为中央圆，1–8 为各方向侧边圆，9 为最外圆。例如 `1P35` 是起点 1、绕 3 号圆、终点 5。TouchSlide 的大 P/Q 同样属于 Alpha 扩展。没有 K 时 `A8` / `B4` 是 Touch 区，`1P5A8-B4` 表示绕圆到 A8 再直线到 B4。带 K 的 SlideCode 有另一套节点与连接规则。
+
+![大 P / Q：自定义绕行圆 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/pq.gif)
 
 ### SlideCode：A / B / C / P / Q / K
 
@@ -347,6 +379,8 @@ A1P9A5[8:1],1P5A8-B4[8:1],1dQ05d[8:1],
 
 同字母后可连续写参数：`A357` 依次到 A3、A5、A7；`P98` 依次经过 9、8 号圆。P 与 Q 不可直接互接，0 与 9 号圆不可直接互转；中间需有 A/B/C 节点。几何上无法作切线的连接仍不合法。判定区使用 MajdataPlay 原版采样阈值和分区转移表。
 
+![SlideCode：A / B / C / P / Q / K 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/slidecode.gif)
+
 ### 轨迹继承：音符~[完整 Slide]
 
 **举例**
@@ -365,6 +399,8 @@ A1P9A5[8:1],1P5A8-B4[8:1],1dQ05d[8:1],
 
 只绘制载体，不额外生成星星头、轨迹箭头或原位置的 Tap，载体与普通形态大小一致；载体不判定、不计物量与分数。普通 Tap 仍是普通 Tap 外观。Wifi 有三个运动星，不能用作单载体借用轨迹。图片与轨迹可叠加，借用完成后不再接另一条外部 Slide。
 
+![轨迹继承：音符~[完整 Slide] 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/inherit-path.gif)
+
 ### Touch 距离继承：区域~[距离]
 
 **举例**
@@ -380,6 +416,8 @@ E1~[4.8],B3~[1.5],A5~[4.8]b,
 **补充**
 
 距离必须大于 0 且不大于 10。只改显示位置，不移动判定区。参考半径：判定圈 4.8，B 区 2.3，E 区 3.0，A/D 区 4.1。C 区、TouchHold 和轨迹内部不使用此写法。
+
+![Touch 距离继承：区域~[距离] 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/inherit-distance.gif)
 
 ### 图片继承：音符~[图片路径]
 
@@ -410,6 +448,8 @@ E1~[4.8],B3~[1.5],A5~[4.8]b,
 **补充**
 
 PNG / JPG / JPEG 路径相对歌曲文件夹，可包含子目录。起点后的图片替换 Slide 头，终点后的图片替换轨迹；两者独立。普通 Tap 图片和 Tap 图片轨迹载体以普通 Tap 的基准尺寸显示，再应用 SIZE；星形载体保留自身旋转规则。
+
+![图片继承：音符~[图片路径] 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/inherit-image.gif)
 
 ### X：噪域 BlockArea
 
@@ -442,6 +482,8 @@ XD1[384:1],XD1[1:0],XA1,
 
 预警出现时间与同流速 Touch 一致，受 SV / HS 影响；例如有效倍率 2 会缩短预警提前量。活动区间为 `[槽位时刻, 槽位时刻+时长)`：到起点立即禁用，到终点立即恢复，预警期不禁用。`[1:0]` 只有预警，完全不生成活动区；`[384:1]` 严格按真实短时长结束。不写时长也按零时长短噪域读取，仅预警。请尽量不要在禁用的A区对应的外键放置 note，这样会被认为是内无。缩放、颜色和透明度只改显示，不改原触控区和禁用时长。噪域不计物量、分数和占手；其结束时刻计入谱面持续时间。效果参考 Phira-Pro。
 
+![X：噪域 BlockArea 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/blockarea.gif)
+
 <a id="notes"></a>
 
 ## 四、音符控制命令
@@ -464,6 +506,8 @@ XD1[384:1],XD1[1:0],XA1,
 同一属性存在多个分类值时，通常按 `mine → break → each → 具体类型 → 全局值` 选择有效覆盖。分类的 `NULL` 清除该覆盖，不表示隐藏音符；再由其余适用值接管。全局 V 命令不会自动清空更具体的分类覆盖；需修改指定类别时直接写该类型。Mine 颜色是例外：只读 `mine=`，不借用普通音符和全局颜色。
 
 Alpha 音符状态按音符流独立保存。
+
+![类型选择与优先级 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/color.gif)
 
 ### 数值渐变与计时
 
@@ -499,6 +543,8 @@ Alpha 音符状态按音符流独立保存。
 `SV` 从命令槽位计时并积分速度。带 V 的视觉命令从命令槽位计时，也影响在场音符。HS、SPAWN、DESTROY 及不带 V 的视觉渐变从每颗后续音符的出现时刻计时。SIZE 的固定 `(X,Y)` 与渐变的四 / 五参数形式分开读取。
 
 数值单值可加括号，例如 `<SV*(2)>`。BOUNCE 只有往返时长，FAKE 是开关，SPAWNMODE 是枚举；这三种不使用起始值 / 终止值渐变。
+
+![数值渐变与计时 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/transition.gif)
 
 ### SV — 真实滚动速度
 
@@ -543,6 +589,8 @@ Alpha 音符状态按音符流独立保存。
 **补充**
 
 全局不改变 Slide 轨迹运动和其运动星进度；需要显式 `slide=`。轨迹在原定移动时长内积分：净积分为正时归一化到原终点时间，0 或负积分可停 / 倒退，但到标记结束时截断。`NULL` 恢复全局 1；`类型=NULL` 清除该分类覆盖。渐变从指令时刻开始，不从每颗音符出现时开始。
+
+![SV — 真实滚动速度 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/sv.gif)
 
 ### HS — 传统下落 / 显现速度
 
@@ -590,6 +638,8 @@ HS 的 `slide=` 控制轨迹与引导星的显现，不改变星星沿轨迹运�
 
 Slide 显现倍率小于 1 时可更早进入渐入阶段，完整出现仍以头部时刻为边界；很大倍率使显现接近瞬间。全局恢复原速写 `HS*1`；当前全局写法不接受 `HS*NULL`，分类可写 `类型=NULL`。渐变从每颗音符出现时开始。
 
+![HS — 传统下落 / 显现速度 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/hs.gif)
+
 ### SPAWN — 视觉出生半径
 
 **函数头**
@@ -635,6 +685,8 @@ Mine / EACH / Break 只对上述环形头或 Hold 生效，不把触控区或轨
 
 半径不限于 ±4.8，可写任意有限数值。不会因为改变出生点而移动该音符的实际判定时间。`NULL` 恢复默认出生点；渐变从后续音符各自出现时计时。
 
+![SPAWN — 视觉出生半径 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/spawn.gif)
+
 ### SPAWNMODE — 出生后的回退显示
 
 **函数头**
@@ -677,6 +729,8 @@ Mine / EACH / Break 只对上述环形头或 Hold 生效，不把触控区或轨
 **补充**
 
 默认 Rewind。Once 只改变是否重新隐藏，不停止坐标计算，也不改变判定。`NULL` 恢复默认；不使用数值渐变。
+
+![SPAWNMODE — 出生后的回退显示 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/spawnmode.gif)
 
 ### DESTROY — 视觉终点半径
 
@@ -723,6 +777,8 @@ Mine / EACH / Break 只对上述环形头或 Hold 生效，不把触控区或轨
 
 保留所写的有限半径，不限制在判定圈内。视觉终点不改变判定时刻和输入位置。`NULL` 恢复 4.8；渐变从音符出现时开始。
 
+![DESTROY — 视觉终点半径 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/destroy.gif)
+
 ### BOUNCE — 判定线往返运动
 
 **函数头**
@@ -767,6 +823,8 @@ Mine / EACH / Break 只对上述环形头或 Hold 生效，不把触控区或轨
 
 时长必须大于 0，写秒数或分音时长。`NULL` / `False` 取消往返。配合 SPAWNMODE 控制倒退隐藏。Hold 长度仍按时长和实际运动计算；BOUNCE 没有起始值 / 终止值渐变参数。
 
+![BOUNCE — 判定线往返运动 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/bounce.gif)
+
 ### FAKE — 仅显示音符
 
 **函数头**
@@ -809,6 +867,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 **补充**
 
 `True` 开启、`False` 关闭，也接受 1 / 0。头与轨迹可按类型分别控制；不是全局播放模式。轨迹继承载体自身已经是显示用途，不需要再加 FAKE。
+
+![FAKE — 仅显示音符 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/fake.gif)
 
 ### COLOR — 后续音符颜色
 
@@ -855,6 +915,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 
 全局默认不染 Mine 和噪域；分别写 `mine=`、`blockarea=`。`mine=NULL` 恢复地雷原有灰色，其他 `NULL` 清除对应颜色覆盖。`star` 是星形头，`slidestar` 是运动星，`slide` 是轨迹。RGB 渐变按三个通道分别插值，从每颗音符出现时计时。
 
+![COLOR — 后续音符颜色 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/color.gif)
+
 ### COLORV — 在场音符颜色
 
 **函数头**
@@ -899,6 +961,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 **补充**
 
 全局默认不染 Mine 和噪域；分别写 `mine=`、`blockarea=`。`mine=NULL` 恢复地雷原有灰色，其他 `NULL` 清除对应颜色覆盖。`star` 是星形头，`slidestar` 是运动星，`slide` 是轨迹。RGB 渐变按三个通道分别插值，从命令所在槽位计时。
+
+![COLORV — 在场音符颜色 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/colorv.gif)
 
 ### SIZE — 后续音符尺寸
 
@@ -946,6 +1010,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 
 全局不缩放 Slide 轨迹和噪域，需要 `slide=`、`blockarea=`。运动星可用 `slidestar=` 单独缩放。`NULL` 清除覆盖；数值渐变从每颗音符出现时开始。隐藏音符使用 ALPHA=0，不以 SIZE=0 代替。
 
+![SIZE — 后续音符尺寸 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/size.gif)
+
 ### SIZEV — 在场音符尺寸
 
 **函数头**
@@ -992,6 +1058,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 
 全局不缩放 Slide 轨迹和噪域，需要 `slide=`、`blockarea=`。运动星可用 `slidestar=` 单独缩放。`NULL` 清除覆盖；数值渐变从命令槽位开始。隐藏音符使用 ALPHA=0，不以 SIZE=0 代替。
 
+![SIZEV — 在场音符尺寸 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/sizev.gif)
+
 ### ALPHA — 后续音符不透明度
 
 **函数头**
@@ -1035,6 +1103,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 **补充**
 
 全局包含 Mine、Slide 轨迹和运动星，但不包含噪域；噪域写 `blockarea=`。Touch 同位置重叠的白框跟随其不透明度。隐藏后判定仍存在；需要不判定用 FAKE。`NULL` 恢复未覆盖状态，渐变从每颗音符出现时开始。
+
+![ALPHA — 后续音符不透明度 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/alpha.gif)
 
 ### ALPHAV — 在场音符不透明度
 
@@ -1080,6 +1150,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 
 全局包含 Mine、Slide 轨迹和运动星，但不包含噪域；噪域写 `blockarea=`。Touch 同位置重叠的白框跟随其不透明度。隐藏后判定仍存在；需要不判定用 FAKE。`NULL` 恢复未覆盖状态，渐变从命令时刻开始。
 
+![ALPHAV — 在场音符不透明度 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/alphav.gif)
+
 ### ANGLE — 后续音符贴图朝向
 
 **函数头**
@@ -1122,6 +1194,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 **补充**
 
 全局不影响 Slide 轨迹和运动星；它们可显式写 `slide=`、`slidestar=`。噪域完全不属于 ANGLE 的适用类型。0 / NULL 恢复未附加旋转。渐变从后续每颗音符出现时开始。
+
+![ANGLE — 后续音符贴图朝向 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/angle.gif)
 
 ### ANGLEV — 在场音符贴图朝向
 
@@ -1166,6 +1240,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 
 全局不影响 Slide 轨迹和运动星；它们可显式写 `slide=`、`slidestar=`。噪域完全不属于 ANGLE 的适用类型。0 / NULL 恢复未附加旋转。渐变从命令槽位开始。
 
+![ANGLEV — 在场音符贴图朝向 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/anglev.gif)
+
 <a id="display"></a>
 
 ## 五、显示控制命令
@@ -1202,6 +1278,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 **补充**
 
 过渡时间可省略，省略立即改变。`NULL` 恢复皮肤原色；颜色可带前导 `#`。当前显示层统一由 JUDGELINE 控制透明度，八位输入的 AA 不独立控制判定线显隐；显示 / 隐藏与样式选择使用 JUDGELINE。
+
+![JLINE — 判定线颜色 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/jline.gif)
 
 ### TEXT — 字幕
 
@@ -1249,6 +1327,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 - 与歌曲一起携带的相对字体文件会优先在歌曲文件夹中查找，再查 Fonts；也接受本机绝对路径。需要分享谱面时使用可一起分发的相对路径。
 - 字体别名包括 `Default`、`CascadiaMono`、`CascadiaCode`、`MicrosoftYaHei`（`YaHei`）、`NotoSansSC`、`SimSun`、`DengXian`、`NotoSerifSC`、`GlobalMonospace`、`Aileron`、`Allerta`。可用字体仍取决于实际安装或打包资源。
 
+![TEXT — 字幕 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/text.gif)
+
 ### JUDGELINE — 判定线样式与显隐
 
 **函数头**
@@ -1281,6 +1361,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 **补充**
 
 过渡时间可省略。`Default` 恢复用户设置中的样式。4–65535 是预留编号，当前未实现的编号按默认样式显示，不代表已经增加了一种样式。判定区属于样式 2，当前不提供独立 JUDGEAREA 命令。
+
+![JUDGELINE — 判定线样式与显隐 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/judgeline.gif)
 
 ### JUDGELINEEXPAND — 展开附加判定线
 
@@ -1317,6 +1399,8 @@ FAKE 的 `slide=` 同时决定其轨迹 / 运动星的显示用途；噪域本�
 
 True 开启，False 立即移除附加白线；不移除原线。开启时过渡时间默认 0，方向默认 1 / CW（顺时针），-1 / CCW 为逆时针。关闭形式不再填写时间和方向，也不使用 Instant。
 
+![JUDGELINEEXPAND — 展开附加判定线 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/judgelineexpand.gif)
+
 ### SHOWJUDGETEXT — 判定文字
 
 **函数头**
@@ -1348,6 +1432,8 @@ True 显示，False 隐藏Critical Perfect 等判定文字。
 **补充**
 
 过渡时间可省略，省略立即切换；`Default` 恢复用户设置中的开关。这类显示命令没有 Instant 形式。隐藏文字不改变实际计分。
+
+![SHOWJUDGETEXT — 判定文字 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/showjudgetext.gif)
 
 ### SHOWJUDGEINFO — 判定统计
 
@@ -1381,6 +1467,8 @@ True 显示，False 隐藏左侧判定数量统计。
 
 过渡时间可省略，省略立即切换；`Default` 恢复用户设置中的开关。这类显示命令没有 Instant 形式。隐藏文字不改变实际计分。
 
+![SHOWJUDGEINFO — 判定统计 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/showjudgeinfo.gif)
+
 ### SHOWCOMBOINFO — 右侧信息
 
 **函数头**
@@ -1412,6 +1500,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 过渡时间可省略，省略立即切换；`Default` 恢复用户设置中的开关。这类显示命令没有 Instant 形式。隐藏文字不改变实际计分。
+
+![SHOWCOMBOINFO — 右侧信息 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/showcomboinfo.gif)
 
 ### COMBODISPLAY — 中央显示数据
 
@@ -1453,6 +1543,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 模式选择本身是离散切换；可写时间参数，但不会在两种统计公式之间插值。模式名不区分大小写，也可使用表中的编号。
 
+![COMBODISPLAY — 中央显示数据 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/combodisplay.gif)
+
 ### INNERBRIGHTNESS — 内圈亮度
 
 **函数头**
@@ -1484,6 +1576,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 显示时将数值限制在 0–1。过渡时间可省略，省略立即切换；`Default` 回到设置中的亮度。该命令不等同于作用整个画面的 BRIGHTNESS 滤镜。
+
+![INNERBRIGHTNESS — 内圈亮度 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/innerbrightness.gif)
 
 ### OUTERBRIGHTNESS — 外圈亮度
 
@@ -1517,6 +1611,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 显示时将数值限制在 0–1。过渡时间可省略，省略立即切换；`Default` 回到设置中的亮度。该命令不等同于作用整个画面的 BRIGHTNESS 滤镜。
 
+![OUTERBRIGHTNESS — 外圈亮度 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/outerbrightness.gif)
+
 <a id="filters"></a>
 
 ## 六、画面滤镜
@@ -1538,6 +1634,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 滤镜不移动实际判定区，也不改变音符判定时间。画面变换与贴图 ANGLE 的旋转中心不同。多种滤镜可叠加；同一种滤镜重叠时按其状态轨及脉冲强度选择，不能当作简单强度相加。True 常用于持续状态，Instant / 包络适合单次效果。
 
 下文“谱面画面”包括其渲染的背景、音符与噪域；滤镜命令不使用 `tap=`、`mine=` 等音符类型键。MOVE / ROTATE / ZOOM 只改变展示，输入坐标仍按原谱面。
+
+![状态、过渡与包络 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/fade.gif)
 
 ### GAUSSIAN — 高斯模糊
 
@@ -1576,6 +1674,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 0 为无模糊，非负值逐渐增强。多个需要额外采样的滤镜同时开启时，渲染负载会增加。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![GAUSSIAN — 高斯模糊 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/gaussian.gif)
+
 ### NEON — 霓虹与 RGB 分离
 
 **函数头**
@@ -1612,6 +1712,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 它同时含彩色边沿分离；只需要高亮泛光可使用 BLOOM。0 关闭可见强度。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![NEON — 霓虹与 RGB 分离 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/neon.gif)
 
 ### TRAIL — 残影
 
@@ -1650,6 +1752,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 0 无残影，1 强残影。它依赖画面历史，观感会随音符运动而变化。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![TRAIL — 残影 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/trail.gif)
+
 ### FADE — 淡黑
 
 **函数头**
@@ -1686,6 +1790,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 0 原画，1 全黑。与 FLASH 共用同一覆盖效果轨，FADE 写入负向覆盖；两者不要理解为互不相干的两个乘法层。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![FADE — 淡黑 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/fade.gif)
 
 ### FLASH — 闪白
 
@@ -1724,6 +1830,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 0 原画，1 全白。与 FADE 共用覆盖轨；任意颜色覆盖使用 TINT。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![FLASH — 闪白 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/flash.gif)
+
 ### BRIGHTNESS — 画面增亮
 
 **函数头**
@@ -1760,6 +1868,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 0 原亮度，正值增亮；它不是内外背景的遮暗设置。淡黑使用 FADE 或黑色 TINT。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![BRIGHTNESS — 画面增亮 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/brightness.gif)
 
 ### SATURATION — 去饱和
 
@@ -1798,6 +1908,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 0 保留原色，1 完全灰度；该参数是去饱和强度，不是普通软件中“1 表示原饱和度”的倍率。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![SATURATION — 去饱和 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/saturation.gif)
+
 ### CONTRAST — 对比度增强
 
 **函数头**
@@ -1834,6 +1946,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 0 原对比度，正值增加对比；高值可能损失亮部和暗部细节。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![CONTRAST — 对比度增强 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/contrast.gif)
 
 ### RAINBOW — 流动彩虹
 
@@ -1872,6 +1986,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 0 不叠加，1 为完整彩虹混合强度；固定色相旋转使用 HUE。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![RAINBOW — 流动彩虹 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/rainbow.gif)
+
 ### GLITCH — 故障位移
 
 **函数头**
@@ -1908,6 +2024,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 有效显示强度为 0–1；0 原画。它作用整个谱面画面，不创建噪域或禁用输入。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![GLITCH — 故障位移 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/glitch.gif)
 
 ### TVNOISE — 电视噪声
 
@@ -1946,6 +2064,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 有效显示强度为 0–1；与 GLITCH 的位移部分可以组合。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![TVNOISE — 电视噪声 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/tvnoise.gif)
+
 ### HUE — 色相旋转
 
 **函数头**
@@ -1982,6 +2102,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 单位为度，允许正负；0 不改变色相。它改变颜色，不旋转画面位置。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![HUE — 色相旋转 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/hue.gif)
 
 ### SHATTER — 厚玻璃碎裂
 
@@ -2020,6 +2142,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 强度 0–1，0 完全复原。持续开启后由该事件的相位推进碎裂动画；用 False 复原，再触发可开始下一次冲击。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![SHATTER — 厚玻璃碎裂 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/shatter.gif)
+
 ### RADIALBLUR — 径向模糊
 
 **函数头**
@@ -2056,6 +2180,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 强度 0–1；与高斯模糊的均匀模糊方向不同。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![RADIALBLUR — 径向模糊 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/radialblur.gif)
 
 ### RIPPLE — 冲击波
 
@@ -2094,6 +2220,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 强度 0–1；动画随该事件的时间推进。它不生成可判定音符。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![RIPPLE — 冲击波 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/ripple.gif)
+
 ### PIXELATE — 像素化
 
 **函数头**
@@ -2130,6 +2258,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 强度 0–1，越大像素块越大，0 原样。可先用较低值保留谱面可读性。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![PIXELATE — 像素化 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/pixelate.gif)
 
 ### LENSDISTORT — 镜头畸变
 
@@ -2168,6 +2298,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 强度 -1–1，正值向外鼓起，负值向内收缩，0 原样。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![LENSDISTORT — 镜头畸变 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/lensdistort.gif)
+
 ### SPLIT — 分屏错位
 
 **函数头**
@@ -2204,6 +2336,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 强度 0–1，0 原样。不是多窗口布局，也不拆分音符判定。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![SPLIT — 分屏错位 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/split.gif)
 
 ### KALEIDOSCOPE — 万花筒
 
@@ -2242,6 +2376,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 第 2 参数是角度，允许正负，不是 0–1 强度。0° 仍开启万花筒；关闭必须写 False。True 的过渡时间控制逐渐旋转到目标角度。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![KALEIDOSCOPE — 万花筒 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/kaleidoscope.gif)
+
 ### BLOOM — 高亮泛光
 
 **函数头**
@@ -2278,6 +2414,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 强度 0–4；不附加 NEON 的 RGB 错位。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![BLOOM — 高亮泛光 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/bloom.gif)
 
 ### INVERT — 反色
 
@@ -2316,6 +2454,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 强度 0–1，1 完全反色；不是画面上下左右翻转。 过渡时间省略时立即改变；Instant 的持续时间必填。
 
+![INVERT — 反色 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/invert.gif)
+
 ### POSTERIZE — 色阶压缩
 
 **函数头**
@@ -2352,6 +2492,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 强度 0–1，越大层级越少，0 原样。 过渡时间省略时立即改变；Instant 的持续时间必填。
+
+![POSTERIZE — 色阶压缩 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/posterize.gif)
 
 ### VIGNETTE — 圆形黑角
 
@@ -2392,6 +2534,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 强度有效范围为 0–1。渐变开关默认 True，也可省略或留空；True 从圆周向外逐渐变黑，False 为硬边。关闭形式只写 False 和可选关闭时间，不再写强度或渐变开关。
 
+![VIGNETTE — 圆形黑角 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/vignette.gif)
+
 ### ZOOM — 画面缩放
 
 **函数头**
@@ -2430,6 +2574,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 实际缩放限制在 0.1–8。True 的时间省略立即改变，Instant 时间必填。直接时间式和三段包络的最后一项是相对 1 的缩放增量：例如增量 0.5 对应 1.5 倍，与 True / Instant 的倍率参数不同。
 
+![ZOOM — 画面缩放 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/zoom.gif)
+
 ### TINT — 任意颜色覆盖
 
 **函数头**
@@ -2467,6 +2613,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 三段包络先写强度，再写颜色；状态 / Instant 形式先写颜色再写强度。两参数时间式只提供白色覆盖。True 的过渡时间可省略，False 后的时间是关闭时间，Instant 的持续时间必填。它不同于只染音符的 COLOR。
 
+![TINT — 任意颜色覆盖 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/tint.gif)
+
 ### MOVE — 画面平移
 
 **函数头**
@@ -2503,6 +2651,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 参数按画面尺寸的相对比例表示，例如 0.1 表示相应方向尺寸的约 10%。目标是相对原位置的偏移，不是每写一次继续叠加位移。False 返回原位。两参数时间式只设置水平位移。
+
+![MOVE — 画面平移 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/move.gif)
 
 ### ROTATE — 画面旋转
 
@@ -2542,6 +2692,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 **补充**
 
 末尾可追加是否旋转 PV，默认 False；True 同时旋转歌曲 PV 和 PVOVERLAY。这个布尔值也可附在省略过渡时间的形式后。True 的时间省略立即改变；False 的时间表示回正过渡，Instant 时间必填。
+
+![ROTATE — 画面旋转 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/rotate.gif)
 
 ### SHAKE — 方向震动
 
@@ -2584,6 +2736,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 方向 0° 水平，90° 竖直；省略方向为二维震动。True 的第 4 参数始终是角度，只填关闭 / 过渡时间时要留空角度，例如 `(True,0.5,12,,0.2)`。Instant 的最后一个参数是持续时间，方向可选；频率使用正数。三段包络形式不提供方向，省略频率时用 18。两参数时间式没有频率和方向。
 
+![SHAKE — 方向震动 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/shake.gif)
+
 <a id="media"></a>
 
 ## 七、媒体控制命令
@@ -2622,6 +2776,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 支持 OGG / WAV / MP3。路径相对歌曲根目录，不能使用 `..` 越级或绝对路径。此命令不改变 track 本身，也不调整音符时间。没有 Instant、额外过渡时间或类型参数。
 
+![AUDIO — 附加音频 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/audio.gif)
+
 ### PVOVERLAY — 图片 / 视频覆盖
 
 **函数头**
@@ -2656,6 +2812,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 支持 PNG / JPG / JPEG / MP4。True 的第 2 参数是路径，第 3 参数是可省略的过渡时间；False 的第 2 参数直接是可省略的关闭时间。没有 Instant 形式。路径相对歌曲文件夹；需随谱面一起携带素材。ROTATE 只有显式开启旋转 PV 时才带动覆盖素材旋转。
 
+![PVOVERLAY — 图片 / 视频覆盖 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/pvoverlay.gif)
+
 <a id="combined"></a>
 
 ## 八、组合示例
@@ -2672,6 +2830,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 
 独立流只画表演 Tap，主流保留正常音符。两条流从同一时刻开始，状态各自保存。
 
+![分流表演音符与正常谱面 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/combine-streams.gif)
+
 ### 同拍显示控制、字幕与滤镜
 
 ```simai
@@ -2680,6 +2840,8 @@ True 显示，False 隐藏右侧 Combo / 达成率等信息。
 <TEXT*("间奏",2,index=1)><FADE*(True,0.65,8:1)>,,
 <FADE*(False,8:1)><COLOR*star=NULL><SIZE*star=NULL>,E
 ```
+
+![同拍显示控制、字幕与滤镜 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/combine-display.gif)
 
 ### 相邻噪域先后出现、分块结束
 
@@ -2690,6 +2852,8 @@ XA1[2:1],XD1[4:1],XA8[8:1],,,,,,
 ```
 
 每个区都拥有自己的时长；真正相邻时合并外框，先结束的区按自己的结束时刻退出。
+
+![相邻噪域先后出现、分块结束 演示](https://raw.githubusercontent.com/wiki/Jian04/MajdataViewAlpha/gifs/combine-noise.gif)
 
 <a id="reference"></a>
 
